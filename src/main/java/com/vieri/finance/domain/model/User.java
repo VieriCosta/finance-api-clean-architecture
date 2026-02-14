@@ -1,7 +1,13 @@
 package com.vieri.finance.domain.model;
 
+import lombok.*;
+
 import java.time.LocalDateTime;
 
+@Getter
+@Setter
+@NoArgsConstructor
+@Builder
 public class User {
 
     private Long id;

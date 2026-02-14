@@ -1,32 +1,36 @@
 package com.vieri.finance.application.usecase;
 
-import com.vieri.finance.application.dto.request.CreateAccountRequest;
-import com.vieri.finance.application.dto.response.AccountResponse;
-import com.vieri.finance.domain.model.Account;
-import com.vieri.finance.infrastructure.repository.AccountRepository;
+import com.vieri.finance.application.dto.request.CreateUserRequest;
+import com.vieri.finance.application.dto.response.UserResponse;
+import com.vieri.finance.domain.model.Role;
+import com.vieri.finance.domain.model.User;
+import com.vieri.finance.domain.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
-public class CreateAccountUseCase {
+public class CreateUserUseCase {
 
-    private final AccountRepository repository;
+    private final UserRepository repository;
 
-    public AccountResponse execute(CreateAccountRequest request) {
+    public UserResponse execute(CreateUserRequest request) {
 
-        Account account = new Account(
-                null,
-                request.name(),
-                request.balance()
-        );
+        Role role = Role.valueOf(request.getRole().toUpperCase());
 
-        Account saved = repository.save(account);
+        User user = User.builder()
+                .name(request.getName())
+                .email(request.getEmail())
+                .password(request.getPassword())
+                .role(role)
+                .build();
 
-        return new AccountResponse(
+        User saved = repository.save(user);
+
+        return new UserResponse(
                 saved.getId(),
                 saved.getName(),
-                saved.getBalance()
+                saved.getEmail()
         );
     }
 }

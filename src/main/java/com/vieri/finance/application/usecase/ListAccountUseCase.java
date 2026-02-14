@@ -1,7 +1,8 @@
 package com.vieri.finance.application.usecase;
 
 import com.vieri.finance.application.dto.response.AccountResponse;
-import com.vieri.finance.infrastructure.repository.AccountRepository;
+import com.vieri.finance.domain.repository.AccountRepository;
+import com.vieri.finance.service.AccountService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -11,10 +12,10 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ListAccountUseCase {
 
-    private final AccountRepository repository;
+    private final AccountService service;
 
     public List<AccountResponse> execute() {
-        return repository.findAll()
+        return service.findAll()
                 .stream()
                 .map(account ->
                         new AccountResponse(
@@ -26,3 +27,4 @@ public class ListAccountUseCase {
                 .toList();
     }
 }
+
